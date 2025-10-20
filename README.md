@@ -166,6 +166,9 @@ Pipeline section:
 ```
 
 3. Save and run the pipeline
+
+Before we run the biuld we have to make sure that the kubernetes cloud agent is configured and can connect to out kube cluster.
+
 ```
 Click "Build Now"
 ```
