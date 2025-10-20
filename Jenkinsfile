@@ -1,0 +1,35 @@
+podTemplate(
+  containers: [
+    containerTemplate(
+      name: 'kaniko',
+      image: 'gcr.io/kaniko-project/executor:debug',
+      command: 'sleep',
+      args: '99d'
+    )
+  ],
+) {
+  node(POD_LABEL) {
+
+    stage('Checkout Source') {
+      container('kaniko') {
+        checkout scm
+      }
+    }
+
+    stage('Build Docker Image') {
+      container('kaniko') {
+        sh '''
+          echo "=== Starting Kaniko Docker build ==="
+          /kaniko/executor \
+            --context `pwd` \
+            --dockerfile `pwd`/Dockerfile \
+            --destination loukman50/hextris:latest \
+            --no-push \
+            --verbosity=info
+          echo "=== Docker build completed ==="
+        '''
+      }
+    }
+
+  }
+}
