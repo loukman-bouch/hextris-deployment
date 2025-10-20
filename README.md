@@ -131,8 +131,9 @@ kubectl get ingress hextris-hextris -o jsonpath='{.status.loadBalancer.ingress[0
 ```
 
 ### 4. Access the application
-Open the URL from step 3 in your browser
+Open the URL from step 3 in your browser.
 
+My app is hosted and accebile from: http://k8s-default-hextrish-13310ce4a5-380305714.eu-west-1.elb.amazonaws.com/
 ---
 
 ## Jenkins Pipeline
