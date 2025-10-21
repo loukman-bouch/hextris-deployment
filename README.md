@@ -55,7 +55,11 @@ terraform plan
 terraform apply
 ```
 
-**Provisioning Steps:**
+**Provisioning Steps and architecture:**
+
+To have a better view of the architecture there is a figure in the folder /diagrams that shows a high level overview.
+
+This diagram illustrates a high-level view of the AWS architecture for deploying the containerized Hextris web application on Amazon EKS. It shows a single Availability Zone (AZ) for simplicity, though in the actual setup the infrastructure spans two Availability Zones for high availability.
 
 Here's a summery of the steps of the provision process in each module:
 
